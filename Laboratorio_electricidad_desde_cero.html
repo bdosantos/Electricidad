@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricidad desde cero · Laboratorio virtual</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d2e;--panel2:#14253b;--stroke:#2c4159;--txt:#e8f1fa;--muted:#a9bfd3;--cyan:#68deff;--amber:#ffce75;--lime:#a5edb0;--accent:#51cff5;--danger:#ff93a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% -20%,#193956 0,transparent 58%),var(--bg);color:var(--txt);font-family:Inter,Segoe UI,system-ui,sans-serif;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}h1,h2,h3,p{margin:0}header{max-width:1450px;margin:auto;padding:28px 30px 16px}.eyebrow{font-size:.77rem;letter-spacing:.13em;color:var(--cyan);font-weight:700;text-transform:uppercase}h1{font-size:clamp(1.7rem,3vw,2.7rem);line-height:1.12;margin-top:3px;letter-spacing:-.04em}header p{color:var(--muted);max-width:800px;margin-top:8px}.wrap{max-width:1450px;margin:auto;padding:0 30px 30px}.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:12px 0 18px}.tab{border:1px solid var(--stroke);border-radius:11px;color:var(--muted);background:#101d2c;padding:11px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .15s,border .15s;font-size:.83rem;font-weight:650;line-height:1.2}.tab .num{font-size:.72rem;color:var(--cyan);display:block}.tab[aria-selected=true]{border-color:var(--cyan);background:#1b3d51;color:white;box-shadow:0 0 22px #55d5ff19}.tab:hover{background:#1a3046}.lab{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:18px;align-items:start}.scene,.lesson,.quiz{background:linear-gradient(145deg,#142437,#0e1a2a);border:1px solid var(--stroke);border-radius:17px;overflow:hidden}.scene-top{padding:16px 19px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--stroke)}.scene-top h2{font-size:1.12rem;line-height:1.3}.badge{color:var(--cyan);border:1px solid #3b6478;border-radius:20px;padding:4px 11px;font-size:.72rem;font-weight:700;background:#173248}.canvas-shell{background:#091523;position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:1000/550}.legend{display:flex;gap:18px;flex-wrap:wrap;padding:10px 18px;color:var(--muted);font-size:.76rem;border-top:1px solid var(--stroke)}.legend span{display:inline-flex;align-items:center;gap:7px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px #68deff80}.dot.amber{background:var(--amber);box-shadow:0 0 10px #ffce7555}.dot.grey{background:#7892ac;box-shadow:none}.dot.green{background:var(--lime);box-shadow:none}.controls{padding:17px 19px 19px;border-top:1px solid var(--stroke)}.controls h3{font-size:.85rem;color:var(--muted);margin:0 0 11px;letter-spacing:.03em}.controlgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px 15px;align-items:start}.control{padding:12px 13px;background:#0b1828;border:1px solid #2a4057;border-radius:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.control label{font-size:.86rem;color:var(--muted)}output{font-weight:720;color:var(--cyan);font-size:.9rem;font-variant-numeric:tabular-nums}input[type=range]{width:100%;margin:12px 0 3px;accent-color:var(--cyan)}.minmax{display:flex;justify-content:space-between;font-size:.69rem;color:var(--muted)}.chipset{display:flex;flex-wrap:wrap;gap:7px}.chip,.secondary{padding:8px 11px;color:var(--txt);background:#152a40;border:1px solid #526982;border-radius:9px;font-weight:650;font-size:.85rem}.chip.active{background:#265368;border-color:var(--cyan);color:white}.primary{border:1px solid #6bddff;color:#061a25;background:var(--cyan);padding:10px 15px;border-radius:9px;font-weight:750}.secondary:hover,.chip:hover{background:#26435a}.controls .hint{font-size:.78rem;color:var(--muted);margin-top:9px}.lesson{padding:20px 21px;display:flex;flex-direction:column;gap:17px}.lesson h2{font-size:1.32rem;line-height:1.25;color:white;letter-spacing:-.018em}.lesson p{font-size:.94rem;color:var(--muted)}.lesson strong{color:var(--txt)}.concept{background:#0b1928;border-left:3px solid var(--cyan);padding:13px 14px;border-radius:0 10px 10px 0}.concept p{font-size:.96rem;color:var(--txt)}.formula{border:1px solid #425d76;border-radius:12px;padding:12px 14px;text-align:center;background:linear-gradient(110deg,#18364d,#12283a)}.formula b{font-size:1.5rem;color:var(--cyan);font-variant-numeric:tabular-nums;display:block}.formula small{display:block;font-size:.79rem;color:var(--muted);margin-top:4px}.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:10px 11px;background:#0b1a29;border:1px solid #294156;border-radius:10px;overflow:hidden}.stat .value{font-size:1.25rem;font-weight:750;color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.25}.stat .tag{font-size:.76rem;color:var(--muted)}.callout{border:1px solid #695232;background:#231f1c;padding:11px 13px;border-radius:10px}.callout p{font-size:.83rem;color:#ffe1a3}.navbottom{display:flex;justify-content:space-between;gap:10px;margin-top:4px}.navbottom button{min-width:100px}.quiz{grid-column:1/-1;padding:19px 21px;display:grid;grid-template-columns:1fr 1.5fr;gap:20px;align-items:start}.quiz h3{font-size:1.05rem;margin-bottom:5px}.quiz p{color:var(--muted);font-size:.9rem}.answers{display:flex;flex-direction:column;gap:7px}.answer{border:1px solid #3e526a;background:#132337;color:var(--txt);padding:10px 12px;border-radius:9px;text-align:left;font-size:.9rem}.answer:hover{border-color:var(--cyan)}.answer.good{border-color:var(--lime);background:#183b34}.answer.bad{border-color:var(--danger);background:#422a37}.feedback{min-height:1.4em;font-size:.86rem;color:var(--muted)}.feedback.ok{color:var(--lime)}.feedback.retry{color:var(--amber)}.tiny{font-size:.77rem;color:var(--muted);margin:13px 2px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:940px){.lab{grid-template-columns:1fr}.steps{grid-template-columns:repeat(4,1fr)}.quiz{grid-template-columns:1fr}.wrap{padding:0 16px 22px}header{padding:21px 16px 9px}.lesson{gap:12px}.scene-top{padding:14px}.controls{padding:14px}.lesson h2{font-size:1.2rem}}
+@media(max-width:520px){.steps{grid-template-columns:repeat(3,1fr)}.tab{font-size:.8rem}header p{font-size:.9rem}.readout{grid-template-columns:1fr 1fr}.legend{gap:9px}.quiz{padding:14px}.scene-top h2{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Laboratorio virtual · Tecnología</div><h1>Electricidad desde cero</h1><p>Del interior de la materia al circuito. Observa, cambia las condiciones y descubre qué mide cada magnitud.</p></header>
+<main class="wrap">
+<nav class="steps" id="steps" aria-label="Experimentos"></nav>
+<div class="lab">
+<section class="scene" aria-labelledby="sceneTitle">
+<div class="scene-top"><h2 id="sceneTitle"></h2><span class="badge" id="scale"></span></div>
+<div class="canvas-shell"><canvas id="view" width="1000" height="550" role="img"></canvas><p class="sr" id="altview"></p></div>
+<div class="legend" id="legend"></div>
+<div class="controls"><div class="row"><h3>Experimenta</h3><button class="secondary" id="pause" aria-pressed="false">Pausar animación</button></div><div class="controlgrid" id="controls"></div><p class="hint" id="hint"></p></div>
+</section>
+<aside class="lesson" aria-live="polite">
+<h2 id="title"></h2><div class="concept"><p id="concept"></p></div><p id="explain"></p>
+<div class="formula" id="formula"><b id="formulaMain"></b><small id="formulaCaption"></small></div>
+<div class="readout" id="readout"></div>
+<div class="callout"><p id="warning"></p></div>
+<div class="navbottom"><button class="secondary" id="prev">← Anterior</button><button class="primary" id="next">Siguiente →</button></div></aside>
+<section class="quiz"><div><h3>Comprueba si lo has entendido</h3><p id="question"></p></div><div class="answers" id="answers"></div></section>
+</div>
+<p class="tiny">Modelo didáctico: partículas, tamaños, velocidades y distancias están exagerados. Los puntos azules representan electrones libres de forma cualitativa; no equivalen a electrones contados individualmente ni a culombios. Circuito de corriente continua ideal, con una única resistencia óhmica y cables ideales.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const steps=[
+ {name:'La carga',scene:'1 · Propiedades de las partículas',scale:'ESCALA ATÓMICA',title:'La carga también es una propiedad',concept:'Al igual que una partícula tiene masa, puede tener carga eléctrica. La carga no es una sustancia que se le añade.',explain:'Los protones tienen carga positiva, los electrones negativa y los neutrones no tienen carga eléctrica neta. El electrón, además de carga, tiene masa.',formula:'Q · culombio (C)',formulaCaption:'Unidad de carga eléctrica en el Sistema Internacional.',warning:'Un culombio equivale en magnitud a la carga de unos 6,24 × 10¹⁸ electrones. Un cuerpo neutro también contiene partículas con carga.',hint:'Selecciona una partícula y compara su masa y su carga.',question:'¿Qué propiedad tiene un electrón?',options:['Tiene carga negativa y masa.','Tiene carga positiva y no tiene masa.','Solo tiene carga cuando se mueve.'],correct:0,feedback:'La masa y la carga son propiedades del electrón, esté en reposo o en movimiento.',alt:'Se comparan el electrón, el protón y el neutrón por su masa y carga.'},
+ {name:'El metal',scene:'2 · Dentro de un conductor metálico',scale:'AMPLIACIÓN MICROSCÓPICA',title:'Los electrones ya están en el metal',concept:'En los metales existen electrones que no están ligados a un único átomo. Pueden desplazarse por el conductor.',explain:'Sin campo eléctrico, su movimiento microscópico es desordenado y no produce una corriente neta. Al conectar una pila en un circuito cerrado aparece un campo eléctrico y hay un pequeño movimiento neto de los electrones.',formula:'Circuito cerrado',formulaCaption:'La pila mantiene una diferencia de potencial y establece un campo en el circuito.',warning:'Los iones de la red metálica permanecen aproximadamente en su lugar. La pila no fabrica los electrones del cable; ya estaban allí.',hint:'Abre y cierra el circuito. Observa el movimiento medio de los electrones.',question:'Al conectar una pila a un conductor en un circuito cerrado, ¿qué sucede?',options:['La pila introduce todos los electrones desde cero.','Los electrones libres adquieren un movimiento neto.','Los iones positivos recorren el cable.'],correct:1,feedback:'Los electrones libres ya estaban en el metal y se desplazan, en promedio, bajo el efecto del campo.',alt:'Una red de iones positivos fijos y electrones libres que se mueven de forma desordenada y con deriva cuando se cierra el circuito.'},
+ {name:'Sentidos',scene:'3 · Los dos sentidos de la corriente',scale:'CIRCUITO COMPLETO',title:'Dos sentidos, un mismo fenómeno',concept:'En el circuito exterior, los electrones se desplazan en promedio desde el polo negativo hacia el positivo: es el llamado sentido real en los metales.',explain:'Antes de conocer los electrones, se estableció el sentido convencional como el del movimiento de cargas positivas. Por eso se dibuja desde el polo positivo hacia el negativo. Es el sentido que utilizamos en los esquemas.',formula:'Electrones: − → +',formulaCaption:'Sentido convencional: + → − (por el circuito exterior).',warning:'No hay dos corrientes opuestas. Son dos formas de describir la misma corriente. Dentro de la pila intervienen procesos químicos e iones.',hint:'Selecciona cada sentido por separado o muestra ambos. Abre y cierra el interruptor.',question:'En un circuito exterior metálico, ¿qué relación hay entre los sentidos?',options:['Electrones y corriente convencional tienen el mismo sentido.','El sentido de los electrones depende de la resistencia.','El convencional es opuesto al movimiento neto de los electrones.'],correct:2,feedback:'Los electrones tienen carga negativa. El sentido convencional se definió para cargas positivas.',alt:'Circuito exterior con batería, interruptor y resistencia; los electrones circulan de negativo a positivo y la flecha convencional de positivo a negativo.'},
+ {name:'Intensidad',scene:'4 · Una sección del conductor',scale:'MEDICIÓN DE CARGA',title:'¿Cuánta carga pasa cada segundo?',concept:'La intensidad de corriente es la cantidad neta de carga que atraviesa una sección del conductor por unidad de tiempo.',explain:'Si durante 1 segundo pasan 2 culombios por la sección marcada, la intensidad es 2 amperios. Mantén la corriente constante y cambia el tiempo de medida: pasa más carga, pero la intensidad es la misma.',formula:'I = Q / t',formulaCaption:'I en amperios (A) · Q en culombios (C) · t en segundos (s). 1 A = 1 C/s.',warning:'La intensidad no mide la velocidad de cada electrón. Tiene en cuenta la carga neta que cruza la sección en un tiempo.',hint:'Ajusta tensión y resistencia. Elige la duración y pulsa Medir. La carga acumulada se calculará durante la medición.',question:'Durante 3 segundos atraviesan una sección 6 C. ¿Cuál es la intensidad?',options:['18 A','2 A','6 A'],correct:1,feedback:'I = Q / t = 6 / 3 = 2 A. En cada segundo cruzan 2 C.',alt:'Un conductor con una sección marcada y una medida de carga acumulada durante un intervalo.'},
+ {name:'Tensión',scene:'5 · Energía por unidad de carga',scale:'TRANSFERENCIA DE ENERGÍA',title:'¿Cuánta energía por cada culombio?',concept:'La tensión entre dos puntos indica la energía transferida por unidad de carga al desplazarse entre ellos.',explain:'Una pila de 6 V proporciona 6 J de energía eléctrica al circuito por cada culombio de carga que circula. Si la tensión es 12 V, proporciona 12 J por cada culombio. La energía procede de las reacciones químicas.',formula:'V = E / Q',formulaCaption:'V en voltios (V) · E en julios (J) · Q en culombios (C). 1 V = 1 J/C.',warning:'La carga no se gasta en la resistencia. Lo que se transfiere y transforma es la energía. La tensión no es ni carga ni intensidad.',hint:'Cambia la tensión y la cantidad de carga que circula. Compara los julios transferidos.',question:'¿Qué significa una tensión de 9 V?',options:['Pasan 9 C cada segundo.','Cada culombio recibe 9 J de energía del generador.','La pila tiene 9 electrones.'],correct:1,feedback:'9 V = 9 J/C. La tensión expresa energía por unidad de carga.',alt:'Representación de energía que suministra la pila a una cantidad de carga y que recibe la resistencia.'},
+ {name:'Resistencia',scene:'6 · Oposición al paso de la corriente',scale:'CONDUCTOR AMPLIADO',title:'La resistencia dificulta el paso de corriente',concept:'La resistencia eléctrica representa la oposición que ofrece un material o componente al paso de la corriente eléctrica.',explain:'En el metal, los electrones interactúan con la red y se dispersan. Hay transferencia de energía al material. Para una misma tensión, una resistencia mayor implica una intensidad menor.',formula:'I = V / R',formulaCaption:'Ley de Ohm: V en voltios · R en ohmios (Ω) · I en amperios.',warning:'La resistencia no consume electrones ni reduce la intensidad al atravesarla en un circuito serie. Una R mayor reduce la intensidad en todo el circuito.',hint:'Mantén la tensión fija y compara la corriente para dos resistencias distintas.',question:'Con una misma pila, si duplicamos la resistencia, ¿qué ocurre con la intensidad?',options:['Se duplica.','Permanece igual.','Se reduce a la mitad.'],correct:2,feedback:'I = V/R. Si V es constante y R se duplica, I se reduce a la mitad.',alt:'Se compara el movimiento neto en dos conductores con distinta resistencia a la misma tensión.'},
+ {name:'Potencia',scene:'7 · Transformación de la energía',scale:'ENERGÍA EN EL RECEPTOR',title:'¿A qué ritmo se transforma la energía?',concept:'La potencia es la energía transferida o transformada por unidad de tiempo. En una resistencia, la energía eléctrica se transforma en calor.',explain:'Si un receptor disipa 12 J cada segundo, su potencia es 12 W. Una mayor potencia significa que transforma energía más rápidamente. En una lámpara, parte de la energía se transforma en luz y gran parte en calor.',formula:'P = E / t = V · I',formulaCaption:'P en vatios (W) · 1 W = 1 J/s. Para una resistencia: P = I²R.',warning:'Potencia y energía no son lo mismo. Si dos receptores tienen la misma potencia pero uno funciona más tiempo, este transforma más energía.',hint:'Ajusta V, R y el tiempo. Observa cómo varía la energía total, la potencia y el calor disipado.',question:'Una resistencia de 10 W funciona durante 5 s. ¿Cuánta energía transforma?',options:['2 J','50 J','10 J'],correct:1,feedback:'E = P · t = 10 · 5 = 50 J. La potencia dice cuántos julios por segundo.',alt:'Circuito con resistencia que produce calor; indicadores de potencia y energía transformada.'}
+];
+const s={step:0,particle:'electron',closed:true,arrows:'both',v:6,r:3,time:1,q:1,r2:6,paused:false,clock:0,measure:null};
+const labels={electron:{name:'Electrón',sign:'−',color:'#68deff',charge:'−1,602 × 10⁻¹⁹ C',mass:'9,11 × 10⁻³¹ kg'},proton:{name:'Protón',sign:'+',color:'#ffce75',charge:'+1,602 × 10⁻¹⁹ C',mass:'1,67 × 10⁻²⁷ kg'},neutron:{name:'Neutrón',sign:'0',color:'#92abc4',charge:'0 C',mass:'1,67 × 10⁻²⁷ kg'}};
+const fmt=n=>Number(n.toFixed(2)).toLocaleString('es-ES',{maximumFractionDigits:2});const intensity=()=>s.closed?s.v/s.r:0;
+const ctx=$('view').getContext('2d');const W=1000,H=550;
+const cyan='#68deff',amber='#ffce75',muted='#a9bfd3',white='#eaf4ff',green='#a5edb0';let last=performance.now();
+function round(x,y,w,h,r=12,fill='#102238',stroke='#29445b',sw=1){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke()}}
+function text(t,x,y,size=22,color=white,weight=500,align='left'){ctx.font=(weight>=600?'bold':'normal')+' '+size+'px Arial, sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(String(t),x,y)}
+function line(x1,y1,x2,y2,c='#7892ac',w=3){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke()}
+function path(pts,c,w=3){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
+function sphere(x,y,r,color,glow=false,sign=''){ctx.save();if(glow){ctx.shadowBlur=15;ctx.shadowColor=color}const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.05,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.24,color);g.addColorStop(1,color+'66');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();if(sign)text(sign,x,y,r*.9,'#0b1928',800,'center')}
+function arrow(x,y,dx,dy,color,width=4){const l=Math.hypot(dx,dy);if(l<1)return;const ux=dx/l,uy=dy/l;line(x,y,x+dx,y+dy,color,width);const px=x+dx,py=y+dy;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-15*ux+8*uy,py-15*uy-8*ux);ctx.lineTo(px-15*ux-8*uy,py-15*uy+8*ux);ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+function bg(){ctx.fillStyle='#091624';ctx.fillRect(0,0,W,H);const g=ctx.createRadialGradient(510,230,20,510,230,630);g.addColorStop(0,'#19364b');g.addColorStop(1,'#091624');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.strokeStyle='#1d3043';ctx.lineWidth=1;for(let x=0;x<W;x+=40)line(x,0,x,H,'#1c314333',1);for(let y=0;y<H;y+=40)line(0,y,W,y,'#1c314333',1)}
+function legend(items){$('legend').innerHTML=items.map(([type,name])=>'<span><i class="dot '+type+'"></i>'+name+'</span>').join('')}
+function chargeScene(){
+ text('Tres partículas de la materia',500,49,26,white,700,'center');
+ const keys=['electron','proton','neutron'];
+ keys.forEach((key,i)=>{const a=labels[key],x=42+i*310,sel=s.particle===key;
+ round(x,92,296,300,17,sel?'#173849':'#102438',sel?a.color:'#324b61',sel?3:1.5);
+ sphere(x+148,190,57,a.color,true,a.sign);text(a.name,x+148,278,24,white,750,'center');text('Carga: '+a.sign,x+148,318,20,a.color,700,'center');text('Tiene masa',x+148,352,17,muted,500,'center')});
+ const a=labels[s.particle];round(42,413,916,92,13,'#0b1c2c','#37536a');text(a.name+' seleccionado',63,439,20,a.color,750);text('Carga: '+a.charge,63,477,22,white,650);text('Masa: '+a.mass,540,477,22,white,650);
+}
+function metal(x,y,w,h,t,drift,mode='normal'){
+ round(x,y,w,h,18,'#24394a','#5a7a90',2);
+ ctx.save();ctx.beginPath();ctx.roundRect(x+3,y+3,w-6,h-6,16);ctx.clip();
+ const cols=Math.floor(w/75),rows=Math.floor(h/68);
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){let px=x+35+i*75,py=y+38+j*68;let vib=Math.sin(t*5+i*1.6+j*2)*((mode==='resist')?2:0.6);sphere(px+vib,py,15,'#afc1cb',false,'+')}
+ const n=Math.floor(w*h/6700);
+ for(let j=0;j<n;j++){let seed=j*193.37, base=(seed*2.7)%w, yy=y+16+((seed*1.99)%(h-32));let px=x+((base+drift*t*34+12*Math.sin(t*3+j*2))%w+w)%w;let py=yy+10*Math.sin(t*4.7+j*3);sphere(px,py,7,cyan,true,'')}
+ ctx.restore();
+}
+function metalScene(t){
+ text('Ampliación de un cable de cobre',500,38,25,white,700,'center');
+ text(s.closed?'Campo eléctrico establecido: deriva neta':'Circuito abierto: movimiento sin deriva neta',500,79,20,s.closed?green:muted,650,'center');
+ metal(53,115,894,270,t,s.closed?1:0);
+ if(s.closed){arrow(200,424,600,0,cyan,5);text('Movimiento neto de electrones',500,466,22,cyan,700,'center');text('Los electrones también mantienen su movimiento microscópico desordenado.',500,506,17,muted,500,'center')}
+ else{for(let i=0;i<5;i++){const a=i*1.8+t*.8;arrow(180+i*160,431,Math.cos(a)*38,Math.sin(a)*18,cyan,3)}text('Sin movimiento neto en una dirección',500,490,22,muted,650,'center')}
+}
+const extPts=[[388,445],[115,445],[115,130],[420,130],[580,130],[885,130],[885,445],[612,445]];
+const routeLen=extPts.slice(1).reduce((a,p,i)=>a+Math.hypot(p[0]-extPts[i][0],p[1]-extPts[i][1]),0);
+function along(d){d=((d%routeLen)+routeLen)%routeLen;for(let i=0;i<extPts.length-1;i++){const a=extPts[i],b=extPts[i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=len){return [a[0]+(b[0]-a[0])*d/len,a[1]+(b[1]-a[1])*d/len]}d-=len}return extPts[extPts.length-1]}
+function battery(){
+ round(390,404,220,82,12,'#23384a','#7f98a9',2);round(412,415,176,59,9,'#162b40',null);text('PILA',500,435,16,muted,650,'center');text(fmt(s.v)+' V',500,459,24,white,800,'center');
+ text('−',373,423,25,cyan,800,'center');text('+',628,423,25,amber,800,'center');line(390,445,377,445,cyan,8);line(610,445,623,445,amber,8)
+}
+function resistor(x,y,w,h,power=0){
+ if(power>0){const glow=Math.min(1,power/25),g=ctx.createRadialGradient(x+w/2,y+h/2,4,x+w/2,y+h/2,125);g.addColorStop(0,'rgba(255,157,66,'+(.35+.3*glow)+')');g.addColorStop(1,'rgba(255,130,55,0)');ctx.fillStyle=g;ctx.fillRect(x-120,y-95,w+240,h+190)}
+ round(x,y,w,h,13,'#684a35','#dba16b',2.5);
+ let pts=[[x+13,y+h/2]];for(let i=0;i<8;i++)pts.push([x+24+i*(w-48)/7,y+h/2+(i%2?-h*.23:h*.23)]);pts.push([x+w-13,y+h/2]);path(pts,'#ffd3a0',3.5);
+}
+function circuit(t,showPower=false){
+ text('Circuito de corriente continua',500,36,25,white,700,'center');
+ path(extPts,'#90a6b8',14);path(extPts,'#4e6577',7);
+ // Interruptor en el conductor izquierdo: corte y palanca.
+ ctx.fillStyle='#0c1c2c';ctx.fillRect(92,248,48,90);
+ sphere(115,251,8,'#b1c9da');sphere(115,335,8,'#b1c9da');line(115,251,s.closed?115:170,s.closed?335:307,'#b8c7d4',9);
+ text(s.closed?'Cerrado':'Abierto',198,305,20,s.closed?green:amber,700);
+ text('Interruptor',166,340,15,muted);
+ resistor(420,109,160,42,showPower?s.v*intensity():0);
+ text(showPower?'Receptor / resistencia':'Resistencia',500,78,22,amber,700,'center');
+ if(s.closed&&s.v>0){
+ if(s.arrows!=='conventional'||showPower){for(let j=0;j<25;j++){let [x,y]=along(j*routeLen/25+t*40*intensity());if(!(x>420&&x<580&&y===130))sphere(x,y,5.7,cyan,true,'')}}
+ if(!showPower&&(s.arrows==='electron'||s.arrows==='both')){arrow(210,172,140,0,cyan);arrow(845,215,0,100,cyan);arrow(155,226,0,-66,cyan)}
+ if(!showPower&&(s.arrows==='conventional'||s.arrows==='both')){arrow(360,91,-140,0,amber);arrow(923,320,0,-100,amber);arrow(74,164,0,67,amber)}
+ if(showPower){for(let i=0;i<5;i++){let x=436+i*32,y=184+8*Math.sin(t*4+i);arrow(x,y,x<500?-10:10,45+12*Math.sin(t*3+i),'#ffb16d',3)}text('Energía transformada en calor',500,264,22,amber,750,'center')}
+ }
+ battery();
+ if(!showPower){text('− → +',500,218,30,cyan,800,'center');text('Sentido real (electrones)',500,253,17,cyan,650,'center');text('+ → −',500,310,30,amber,800,'center');text('Sentido convencional',500,346,17,amber,650,'center')}
+ else{round(308,298,384,82,12,'#0b1c2c','#5b563e');text(fmt(s.v*intensity())+' W',500,324,26,amber,800,'center');text(fmt(s.v*intensity())+' J por segundo',500,357,20,muted,600,'center')}
+}
+function currentScene(t){const I=intensity(),m=s.measure,elapsed=m?m.elapsed:0,charge=(m?m.I:I)*elapsed;
+ text('Carga que atraviesa una sección',500,42,26,white,700,'center');
+ const x=75,y=125,w=850,h=210;
+ metal(x,y,w,h,t, Math.min(3,I/1.5));
+ ctx.fillStyle='#68deff24';ctx.fillRect(487,y-12,26,h+24);line(500,y-21,500,y+h+21,green,5);text('SECCIÓN',500,103,19,green,750,'center');
+ if(I>0){arrow(310,372,205,0,cyan,4);text('Deriva electrónica',287,372,18,cyan,600,'right')}else{text('Sin deriva neta',500,372,20,muted,650,'center')}
+ round(54,408,432,102,13,'#0d2133','#416579');text('Tiempo de medida',74,435,18,muted,650);text(fmt(elapsed)+' s',74,475,29,white,800);round(235,472,226,13,6,'#233b50',null);if(elapsed>0)round(235,472,226*Math.min(1,elapsed/(m?m.duration:s.time)),13,6,green,null);
+ round(514,408,432,102,13,'#0d2133','#416579');text('Carga neta que ha cruzado',534,435,18,muted,650);text(fmt(charge)+' C',534,475,32,cyan,800);text('I = '+fmt(m?m.I:I)+' A',916,477,21,green,700,'right')
+}
+function voltageScene(){
+ text('La pila aporta energía, no electrones nuevos',500,42,25,white,700,'center');
+ const E=s.v*s.q;
+ round(55,103,285,318,18,'#12364b','#49758a',2);
+ text('GENERADOR',197,139,20,cyan,750,'center');round(112,180,170,112,13,'#253b50','#9ab0bd',2);text('−  PILA  +',197,213,22,white,700,'center');text(fmt(s.v)+' V',197,258,32,cyan,800,'center');text('Energía química',197,347,19,muted,600,'center');text('→ eléctrica',197,376,20,white,700,'center');
+ round(380,103,240,318,18,'#11273a','#42657a',2);text('CARGA',500,139,20,cyan,750,'center');for(let k=0;k<12;k++){let a=k*2.39996,rr=13+10*Math.sqrt(k);sphere(500+Math.cos(a)*rr,225+Math.sin(a)*rr,8,cyan,true,'')}text(fmt(s.q)+' C',500,310,30,white,800,'center');text('Magnitud de carga',500,353,16,muted,500,'center');arrow(343,260,32,0,green,4);arrow(623,260,32,0,amber,4);
+ round(660,103,285,318,18,'#332a25','#8a633f',2);text('RECEPTOR',802,139,20,amber,750,'center');
+ resistor(722,194,160,53,0);text(fmt(E)+' J',802,300,31,amber,800,'center');text('Energía transferida',802,347,17,white,600,'center');text('durante el intervalo',802,375,17,muted,500,'center');
+ round(55,446,890,69,12,'#0b1c2c','#476275');text(fmt(s.v)+' J por cada 1 C',500,481,27,green,750,'center');
+}
+function resistanceScene(t){
+ text('Compara dos resistencias a la misma tensión',500,38,25,white,700,'center');
+ const v=s.v, i1=v/s.r, i2=v/s.r2;
+ for(let a=0;a<2;a++){const yy=84+222*a,r=a?s.r2:s.r,I=a?i2:i1;
+ round(48,yy,904,204,17,'#102534','#37546b',1.5);text('R = '+fmt(r)+' Ω',70,yy+26,22,white,700);
+ text('V = '+fmt(v)+' V',913,yy+26,19,muted,600,'right');metal(70,yy+52,610,108,t,Math.min(3,I/1.5),'resist');
+ text('I = '+fmt(I)+' A',713,yy+69,24,cyan,800);round(713,yy+94,204,16,8,'#263d4e',null);if(I>0)round(713,yy+94,Math.min(204,I/6*204),16,8,cyan,null);
+ text('Deriva neta',713,yy+139,16,muted,500);if(I>0)arrow(713,yy+167,Math.max(14,Math.min(200,I*33)),0,green,4);
+ }
+}
+function draw(){const now=performance.now(),dt=Math.min(.09,(now-last)/1000);last=now;
+ if(!s.paused){s.clock+=dt;if(s.measure&&!s.measure.done){s.measure.elapsed=Math.min(s.measure.duration,s.measure.elapsed+dt);if(s.measure.elapsed>=s.measure.duration){s.measure.done=true;$('measureBtn').textContent='Volver a medir';$('measureBtn').disabled=false}updateStats()}}
+ bg();switch(s.step){case 0:chargeScene();break;case 1:metalScene(s.clock);break;case 2:circuit(s.clock);break;case 3:currentScene(s.clock);break;case 4:voltageScene();break;case 5:resistanceScene(s.clock);break;case 6:circuit(s.clock,true);break}requestAnimationFrame(draw)}
+function stat(tag,value){return '<div class="stat"><div class="tag">'+tag+'</div><div class="value">'+value+'</div></div>'}
+function updateStats(){
+ const I=intensity(),V=s.v,R=s.r,P=V*I, p=labels[s.particle];let html='';
+ switch(s.step){case 0:html=stat('Partícula',p.name)+stat('Signo de la carga',p.sign);break;
+ case 1:html=stat('Circuito',s.closed?'Cerrado':'Abierto')+stat('Deriva neta',s.closed?'Sí':'No');break;
+ case 2:html=stat('Tensión de la pila',fmt(V)+' V')+stat('Intensidad',fmt(I)+' A');break;
+ case 3:{const m=s.measure;html=stat('Intensidad',fmt(m?m.I:I)+' A')+stat('Carga medida',fmt(m?m.elapsed*m.I:0)+' C')+stat('Tiempo medido',fmt(m?m.elapsed:0)+' s')+stat('Carga prevista',fmt(I*s.time)+' C');break}
+ case 4:html=stat('Tensión',fmt(V)+' V')+stat('Carga (magnitud)',fmt(s.q)+' C')+stat('Energía',fmt(V*s.q)+' J')+stat('Energía por 1 C',fmt(V)+' J');break;
+ case 5:html=stat('Tensión común',fmt(V)+' V')+stat('Intensidad A',fmt(V/R)+' A')+stat('Resistencia B',fmt(s.r2)+' Ω')+stat('Intensidad B',fmt(V/s.r2)+' A');break;
+ case 6:html=stat('Intensidad',fmt(I)+' A')+stat('Potencia',fmt(P)+' W')+stat('Tiempo',fmt(s.time)+' s')+stat('Energía',fmt(P*s.time)+' J');break;
+ }
+ $('readout').innerHTML=html;
+}
+const sliders={v:['Tensión',0,12,1,'V'],r:['Resistencia A',2,12,1,'Ω'],r2:['Resistencia B',2,12,1,'Ω'],time:['Tiempo',1,10,1,'s'],q:['Cantidad de carga',1,5,1,'C']};
+function slider(key,label){const [l,baseMin,max,step,u]=sliders[key];const min=key==='v'&&s.step===4?1:baseMin;return '<div class="control"><div class="row"><label for="sl-'+key+'">'+(label||l)+'</label><output id="out-'+key+'">'+fmt(s[key])+' '+u+'</output></div><input id="sl-'+key+'" data-slider="'+key+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[key]+'"><div class="minmax"><span>'+min+' '+u+'</span><span>'+max+' '+u+'</span></div></div>'}
+function chips(type,items){return '<div class="control chipset" role="group">'+items.map(([val,txt])=>'<button class="chip '+(String(s[type])===String(val)?'active':'')+'" data-type="'+type+'" data-val="'+val+'" aria-pressed="'+(String(s[type])===String(val))+'">'+txt+'</button>').join('')+'</div>'}
+function resetMeasurement(){s.measure=null;const b=$('measureBtn');if(b){b.disabled=false;b.textContent='Medir';}}
+function updateControls(){let h='';switch(s.step){
+case 0:h=chips('particle',[['electron','Electrón'],['proton','Protón'],['neutron','Neutrón']]);break;
+case 1:h=chips('closed',[[false,'Abrir circuito'],[true,'Cerrar circuito']]);break;
+case 2:h=chips('closed',[[false,'Abrir'],[true,'Cerrar']])+chips('arrows',[['electron','Electrones'],['conventional','Convencional'],['both','Ambos']]);break;
+case 3:h=slider('v')+slider('r','Resistencia')+slider('time')+'<div class="control"><button class="primary" id="measureBtn">Medir</button> <button class="secondary" id="resetBtn">Reiniciar</button></div>';break;
+case 4:h=slider('v')+slider('q');break;
+case 5:h=slider('v','Tensión común')+slider('r')+slider('r2');break;
+case 6:h=slider('v')+slider('r','Resistencia')+slider('time');break;}
+ $('controls').innerHTML=h;
+ document.querySelectorAll('[data-slider]').forEach(e=>e.addEventListener('input',()=>{s[e.dataset.slider]=Number(e.value);$('out-'+e.dataset.slider).textContent=fmt(Number(e.value))+' '+sliders[e.dataset.slider][4];resetMeasurement();updateStats()}));
+ document.querySelectorAll('[data-type]').forEach(e=>e.addEventListener('click',()=>{const {type,val}=e.dataset;s[type]=type==='closed'?val==='true':val;updateControls();updateStats()}));
+ if($('measureBtn')){$('measureBtn').addEventListener('click',()=>{s.measure={elapsed:0,duration:s.time,I:intensity(),done:false};$('measureBtn').disabled=true;$('measureBtn').textContent='Midiendo…';if(s.paused)togglePause();updateStats()});$('resetBtn').addEventListener('click',()=>{resetMeasurement();updateStats()})}
+}
+function togglePause(){s.paused=!s.paused;$('pause').textContent=s.paused?'Reanudar animación':'Pausar animación';$('pause').setAttribute('aria-pressed',String(s.paused))}
+function showStep(i){
+ s.step=i;s.measure=null;if(i===3||i===4||i===5||i===6)s.closed=true;if(i===4&&s.v===0)s.v=1;
+ const a=steps[i];$('sceneTitle').textContent=a.scene;$('scale').textContent=a.scale;$('title').textContent=a.title;$('concept').textContent=a.concept;$('explain').textContent=a.explain;$('formulaMain').textContent=a.formula;$('formulaCaption').textContent=a.formulaCaption;$('warning').textContent=a.warning;$('hint').textContent=a.hint;$('question').textContent=a.question;$('view').setAttribute('aria-label',a.alt);$('altview').textContent=a.alt;
+ $('pause').hidden=i===0||i===4;$('prev').disabled=i===0;$('next').disabled=i===steps.length-1;$('next').textContent=i===steps.length-1?'Fin del recorrido':'Siguiente →';
+ [...$('steps').children].forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));
+ const legends=[[['','Electrón (carga −)'],['amber','Protón (carga +)'],['grey','Neutrón (carga neta 0)']],[['','Electrón libre'],['grey','Ion positivo de la red']],[['','Real (electrones) · − → +'],['amber','Convencional · + → −']],[['','Electrones libres'],['green','Sección de medida']],[['','Carga eléctrica (símbolo)'],['amber','Energía transferida']],[['','Electrones libres'],['grey','Iones de la red'],['green','Deriva (cualitativa)']],[['','Electrones libres'],['amber','Calor transferido al entorno']]];
+ legend(legends[i]);updateControls();updateStats();
+ $('answers').innerHTML=a.options.map((o,j)=>'<button class="answer" data-answer="'+j+'">'+o+'</button>').join('')+'<div id="feedback" class="feedback" role="status">Selecciona una respuesta.</div>';
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-answer]').forEach(c=>c.classList.remove('good','bad'));const ok=Number(b.dataset.answer)===a.correct;b.classList.add(ok?'good':'bad');$('feedback').className='feedback '+(ok?'ok':'retry');$('feedback').textContent=ok?'✓ Correcto. '+a.feedback:'No exactamente. Vuelve a observar el experimento y prueba otra vez.'});
+}
+$('steps').innerHTML=steps.map((a,i)=>'<button class="tab" aria-selected="false" aria-label="Experimento '+(i+1)+': '+a.name+'"><span class="num">'+(i+1)+'</span>'+a.name+'</button>').join('');
+[...$('steps').children].forEach((b,i)=>b.onclick=()=>showStep(i));$('prev').onclick=()=>showStep(s.step-1);$('next').onclick=()=>showStep(s.step+1);$('pause').onclick=togglePause;
+showStep(0);requestAnimationFrame(draw);
+</script>
+</body>
+</html>
